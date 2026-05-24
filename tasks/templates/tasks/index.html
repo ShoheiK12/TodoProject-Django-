@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Todo App</title>
+
+</head>
+
+<body>
+
+    <h1>My Todo App</h1>
+
+    <form method="POST" action="{% url 'add_task' %}">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Add Task
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% for task in tasks %}
+
+        <div>
+
+            {% if task.completed %}
+                <p>
+                    ✅ {{ task.title }}
+                    ({{ task.priority }})
+                </p>
+
+            {% else %}
+                <p>
+                    ⬜ {{ task.title }}
+                    ({{ task.priority }})
+                </p>
+
+                <a href="{% url 'complete_task' task.id %}">
+                    Complete
+                </a>
+            {% endif %}
+
+            <a href="{% url 'delete_task' task.id %}">
+                Delete
+            </a>
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+
+</html>
